@@ -1,0 +1,11 @@
+**
+!backend/
+!backend/**
+!frontend/
+frontend/**
+!frontend/dist/
+!frontend/dist/**
+**/__pycache__
+**/.pytest_cache
+**/.env
+**/tests

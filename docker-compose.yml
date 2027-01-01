@@ -1,0 +1,70 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: trace
+      POSTGRES_USER: trace
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+    volumes: [pg:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U trace"]
+      interval: 3s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 3s
+      retries: 30
+  web:
+    build: .
+    image: tracevault:local
+    environment: &env
+      DATABASE_URL: postgresql+psycopg://trace:${DB_PASSWORD}@db/trace
+      REDIS_URL: redis://redis:6379/0
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD}
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY}
+      SEED_DEMO: ${SEED_DEMO:-true}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      DEVICE_ALLOWLIST: ${DEVICE_ALLOWLIST:-}
+      LAB_INTERFACE: ${LAB_INTERFACE:-}
+      HARDENED: ${HARDENED:-false}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-}
+      MEDIA_MANIFEST: ${MEDIA_MANIFEST:-}
+      MAX_IMAGE_GIB: ${MAX_IMAGE_GIB:-64}
+      ARCHIVE_BUCKET: ${ARCHIVE_BUCKET:-}
+      RETENTION_DAYS: ${RETENTION_DAYS:-365}
+      SIGNING_KEY_FILE: ${SIGNING_KEY_FILE:-}
+      AWS_DEFAULT_REGION: ${AWS_DEFAULT_REGION:-us-east-1}
+      DEVICE_CA: ${DEVICE_CA:-}
+      XDG_CACHE_HOME: /tmp/cache
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    volumes: [vault:/app/data]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs: ["/tmp:rw,noexec,nosuid,size=512m"]
+    pids_limit: 160
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request as r;r.urlopen('http://localhost:3000/api/v1/auth/config')"]
+      interval: 5s
+      retries: 60
+  worker:
+    image: tracevault:local
+    pull_policy: never
+    environment: *env
+    command: celery -A app.workers.celery worker --loglevel=warning --concurrency=2
+    volumes: [vault:/app/data]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs: ["/tmp:rw,noexec,nosuid,size=512m"]
+    pids_limit: 160
+    depends_on:
+      web: {condition: service_healthy}
+volumes:
+  pg:
+  vault:

@@ -1,0 +1,8 @@
+2027-01-01T07:57:56.357149+00:00 gateway Service started
+2027-01-01T07:58:56.357149+00:00 gateway Connected from 192.0.2.16
+2027-01-01T07:59:56.357149+00:00 gateway Failed login
+2027-01-01T08:00:56.357149+00:00 gateway Failed login
+2027-01-01T08:01:56.357149+00:00 gateway Failed login
+2027-01-01T08:02:56.357149+00:00 gateway Configuration changed
+2027-01-01T08:03:56.357149+00:00 gateway Unexpected reboot
+2027-01-01T08:04:56.357149+00:00 gateway Service ready

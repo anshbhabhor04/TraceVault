@@ -1,0 +1,7 @@
+{"timestamp": "2024-12-31T23:51:00+00:00", "source": "Lab hub", "message": "Failed login"}
+{"timestamp": "2024-12-31T23:52:00+00:00", "source": "Lab hub", "message": "Failed login"}
+{"timestamp": "2024-12-31T23:53:00+00:00", "source": "Lab hub", "message": "Failed login"}
+{"timestamp": "2024-12-31T23:54:00+00:00", "source": "Lab hub", "message": "Login successful"}
+{"timestamp": "2024-12-31T23:55:00+00:00", "source": "Lab hub", "message": "Configuration changed"}
+{"timestamp": "2024-12-31T23:56:00+00:00", "source": "Lab hub", "message": "Audit logging disabled"}
+{"timestamp": "2024-12-31T23:57:00+00:00", "source": "Lab hub", "message": "Firmware updated"}

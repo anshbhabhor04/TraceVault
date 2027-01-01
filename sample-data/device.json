@@ -1,0 +1,7 @@
+{
+  "simulated": true,
+  "timestamp": "2027-01-01T08:08:56.357149+00:00",
+  "source": "Hub",
+  "message": "Device online",
+  "firmware": "4.2.0"
+}

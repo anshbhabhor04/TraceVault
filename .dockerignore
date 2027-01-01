@@ -1,0 +1,13 @@
+**
+!backend/
+!backend/**
+!frontend/
+!frontend/**
+**/node_modules
+**/dist
+**/__pycache__
+**/test-results
+**/.env
+**/dist-next
+**/.pytest_cache
+**/tests
